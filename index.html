@@ -3,732 +3,361 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Israel Oyhenart — Análisis de Fútbol</title>
+<title>Israel Oyhenart · Análisis de fútbol</title>
+<meta name="description" content="Israel Oyhenart: match, performance y data analyst de fútbol. La Plata, Argentina. Fundador de Condotta Analytics.">
+<meta name="theme-color" content="#121212">
+<meta property="og:title" content="Israel Oyhenart · Análisis de fútbol">
+<meta property="og:description" content="Match, performance y data analyst. Datos propios, relevados a mano. Fundador de Condotta Analytics.">
+<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&family=Lora:ital,wght@0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23121212'/%3E%3Crect x='20' y='20' width='7' height='7' fill='%23d4ff1f'/%3E%3Ctext x='4' y='22' font-family='Arial' font-weight='900' font-size='15' fill='%23ebebeb'%3EIA%3C/text%3E%3C/svg%3E">
 <style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* Sistema Condotta: grafito de base, lima como única señal, Archivo + IBM Plex Mono */
+:root{
+  --g:#121212; --g2:#181818; --line:#2b2b2b; --w:#ebebeb; --st:#8a8f93; --sig:#d4ff1f; --o:#ff5f00;
+  --D:"Archivo","Arial Narrow",Arial,sans-serif; --M:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--g);color:var(--w);font-family:var(--D);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(#1b1b1b 1px,transparent 1px),linear-gradient(90deg,#1b1b1b 1px,transparent 1px);background-size:80px 80px}
+a{color:inherit}
+.m{font-family:var(--M);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.st{color:var(--st)}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 
-:root {
-  --bg: #f7f4ef;
-  --bg2: #edeae3;
-  --text: #1c1c1c;
-  --text-2: #555;
-  --text-3: #999;
-  --accent: #1a5c38;
-  --accent-light: rgba(26,92,56,0.08);
-  --border: rgba(0,0,0,0.1);
-  --header-bg: rgba(247,244,239,0.92);
-  --font: 'Sora', sans-serif;
-  --font-serif: 'Lora', serif;
-  --font-mono: 'JetBrains Mono', monospace;
-}
+/* barra superior */
+.bar{position:sticky;top:0;z-index:20;background:var(--sig);color:var(--g)}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;height:30px}
+nav.top{position:sticky;top:30px;z-index:19;background:rgba(18,18,18,.96);border-bottom:2px solid var(--w)}
+nav.top .wrap{display:flex;align-items:stretch;justify-content:space-between;height:52px}
+.sign{display:flex;align-items:center;font:800 22px var(--D);letter-spacing:-.03em;text-decoration:none}
+.sign i{display:inline-block;width:8px;height:8px;background:var(--sig);margin:8px 0 0 3px}
+nav.top ul{list-style:none;display:flex}
+nav.top li a{display:flex;align-items:center;height:100%;padding:0 18px;border-left:1px solid var(--line);text-decoration:none;font-family:var(--M);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--st)}
+nav.top li a b{color:var(--w);font-weight:500;margin-right:8px}
+nav.top li a:hover{color:var(--sig)}
+.cvbtn{display:flex;align-items:center;padding:0 18px;background:var(--sig);color:var(--g);text-decoration:none;font:500 12px var(--M);letter-spacing:.08em}
+.cvbtn:hover{background:var(--w)}
+#lang{border:0;border-left:1px solid var(--line);background:none;color:var(--w);font:500 12px var(--M);letter-spacing:.08em;padding:0 18px;cursor:pointer}
+#lang span{color:var(--st)}#lang span.on{color:var(--g);background:var(--sig);padding:3px 6px}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0f1117;
-    --bg2: #161b24;
-    --text: #dde3ec;
-    --text-2: #8a9bb4;
-    --text-3: #4d5f73;
-    --accent: #3aad6a;
-    --accent-light: rgba(58,173,106,0.1);
-    --border: rgba(255,255,255,0.08);
-    --header-bg: rgba(15,17,23,0.92);
-  }
-}
+/* hero */
+.hero{padding:72px 0 56px;border-bottom:2px solid var(--w)}
+.hero h1{font:900 clamp(64px,13vw,190px)/.82 var(--D);font-stretch:62%;text-transform:uppercase;letter-spacing:-.005em;margin-top:22px}
+.hero h1 i{display:inline-block;width:.16em;height:.16em;background:var(--sig);margin-left:.04em}
+.roles{display:flex;flex-wrap:wrap;margin-top:34px}
+.roles span{border:2px solid var(--w);padding:10px 16px;margin:-2px 0 0 -2px;font:500 13px var(--M);letter-spacing:.08em;text-transform:uppercase}
+.roles span:first-child{margin-left:0}
+.lede{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;margin-top:44px;align-items:end}
+.lede p{font:400 clamp(20px,2.2vw,26px)/1.45 var(--D);max-width:30em}
+.lede p b{color:var(--sig);font-weight:700}
+.dl{display:inline-flex;gap:28px;justify-content:space-between;align-items:center;margin-top:28px;background:var(--sig);color:var(--g);text-decoration:none;padding:16px 20px;font:900 30px/1 var(--D);font-stretch:62%;text-transform:uppercase;min-width:300px}
+.dl span:last-child{font:500 13px var(--M);letter-spacing:.08em}
+.dl:hover{background:var(--w)}
+.stamp{border:2px solid var(--w);display:grid;grid-template-columns:1fr 1fr}
+.stamp div{padding:16px 18px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stamp div:nth-child(2n){border-right:0}.stamp div:nth-last-child(-n+2){border-bottom:0}
+.stamp b{display:block;font:900 40px/.9 var(--D);font-stretch:62%;margin-top:8px}
+.stamp b.l{color:var(--sig)}
 
-body.dark {
-  --bg: #0f1117;
-  --bg2: #161b24;
-  --text: #dde3ec;
-  --text-2: #8a9bb4;
-  --text-3: #4d5f73;
-  --accent: #3aad6a;
-  --accent-light: rgba(58,173,106,0.1);
-  --border: rgba(255,255,255,0.08);
-  --header-bg: rgba(15,17,23,0.92);
-}
+/* secciones */
+section{padding:72px 0;border-bottom:2px solid var(--w);scroll-margin-top:82px}
+.sh{display:flex;align-items:baseline;gap:22px;margin-bottom:38px;flex-wrap:wrap}
+.sh .n{font:900 72px/.8 var(--D);font-stretch:62%;color:var(--sig)}
+.sh h2{font:900 clamp(44px,6vw,80px)/.85 var(--D);font-stretch:62%;text-transform:uppercase}
 
-body.light {
-  --bg: #f7f4ef;
-  --bg2: #edeae3;
-  --text: #1c1c1c;
-  --text-2: #555;
-  --text-3: #999;
-  --accent: #1a5c38;
-  --accent-light: rgba(26,92,56,0.08);
-  --border: rgba(0,0,0,0.1);
-  --header-bg: rgba(247,244,239,0.92);
-}
+/* Condotta destacado */
+.cdt{border:2px solid var(--w);display:grid;grid-template-columns:1fr 360px}
+.cdt .a{padding:32px}
+.cdt h3{font:900 clamp(52px,7vw,96px)/.84 var(--D);font-stretch:62%;text-transform:uppercase}
+.cdt h3 i{display:inline-block;width:.16em;height:.16em;background:var(--sig);margin-left:.04em}
+.cdt p{margin-top:20px;max-width:34em;color:#cfcfcf}
+.cdt .b{border-left:2px solid var(--w);display:flex;flex-direction:column}
+.cdt .b div{padding:16px 20px;border-bottom:1px solid var(--line)}
+.cdt .b div b{display:block;font:800 19px var(--D);margin-top:4px}
+.cdt .go{margin-top:auto;background:var(--sig);color:var(--g);text-decoration:none;display:flex;justify-content:space-between;align-items:center;padding:20px;font:900 30px/1 var(--D);font-stretch:62%;text-transform:uppercase}
+.cdt .go:hover{background:var(--w)}
 
-html { scroll-behavior: smooth; }
+/* experiencia */
+.exp{border-top:2px solid var(--w)}
+.row{display:grid;grid-template-columns:220px 1fr;gap:32px;padding:28px 0;border-bottom:1px solid var(--line)}
+.row .when{font:500 13px var(--M);letter-spacing:.06em;color:var(--st);text-transform:uppercase}
+.row .when b{display:block;font:800 20px var(--D);color:var(--w);text-transform:none;letter-spacing:-.01em;margin-bottom:6px}
+.row h4{font:800 22px var(--D)}
+.row p{margin-top:8px;color:#cfcfcf;max-width:40em}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tags span{font:500 11px var(--M);letter-spacing:.06em;text-transform:uppercase;border:1px solid #444;padding:4px 8px;color:var(--st)}
+.now{display:inline-block;background:var(--sig);color:var(--g);font:500 11px var(--M);letter-spacing:.08em;padding:3px 7px;margin-top:8px}
 
-body {
-  font-family: var(--font);
-  background: var(--bg);
-  color: var(--text);
-  font-size: 15px;
-  line-height: 1.7;
-}
+/* proyectos */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);border-top:2px solid var(--w);border-left:2px solid var(--w)}
+.card{border-right:2px solid var(--w);border-bottom:2px solid var(--w);padding:26px 26px 22px;text-decoration:none;display:flex;flex-direction:column;min-height:260px;position:relative;background:var(--g)}
+.card:hover{background:var(--g2)}
+.card:hover .arr{background:var(--sig);color:var(--g)}
+.card .src{font:500 11px var(--M);letter-spacing:.08em;text-transform:uppercase;color:var(--st)}
+.card h3{font:900 clamp(30px,3.4vw,44px)/.88 var(--D);font-stretch:62%;text-transform:uppercase;margin-top:14px}
+.card p{margin-top:12px;color:#cfcfcf;font-size:16px}
+.card .ft{margin-top:auto;padding-top:18px;display:flex;justify-content:space-between;align-items:center}
+.arr{border:2px solid var(--w);width:40px;height:40px;display:flex;align-items:center;justify-content:center;font:500 18px var(--M)}
+.card.soon{cursor:default}
+.card.soon .arr{border-style:dashed;color:var(--st)}
 
-/* ─── HEADER ─── */
-header {
-  padding: 1.5rem 0;
-  border-bottom: 1px solid var(--border);
-  position: sticky;
-  top: 0;
-  background: var(--header-bg);
-  backdrop-filter: blur(8px);
-  z-index: 100;
-}
+/* formación y herramientas */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.list{border-top:2px solid var(--w)}
+.list div{display:grid;grid-template-columns:1fr auto;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.list div span:last-child{font:500 12px var(--M);color:var(--st);white-space:nowrap;text-align:right}
+.list div b{font-weight:700}
+.list div small{display:block;color:var(--st);font-size:14px}
+.list div.hl b{color:var(--sig)}
+.tools{border-top:2px solid var(--w)}
+.tools div{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.tools div span:first-child{font:500 12px var(--M);letter-spacing:.08em;text-transform:uppercase;color:var(--st);padding-top:3px}
 
-.header-inner {
-  max-width: 860px;
-  margin: 0 auto;
-  padding: 0 2rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
+/* contacto */
+.contact a{display:grid;grid-template-columns:260px 1fr auto;align-items:center;gap:20px;padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.contact a:first-child{border-top:2px solid var(--w)}
+.contact a b{font:900 40px/.9 var(--D);font-stretch:62%;text-transform:uppercase}
+.contact a span{font:400 15px var(--M);color:var(--st);overflow-wrap:anywhere}
+.contact a:hover b,.contact a:hover .arr{color:var(--sig)}
 
-.logo {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--accent);
-  text-decoration: none;
-  letter-spacing: 0.03em;
-}
+footer{padding:28px 0 40px}
+footer .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.sigil{font:italic 800 44px var(--D);letter-spacing:-.03em}
+.bc{display:flex;height:42px;width:220px}.bc i{display:block;height:100%}
 
-.header-right {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-}
+/* idioma */
+body:not(.en) [data-en]{display:none!important}
+body.en [data-es]{display:none!important}
 
-.nav-links {
-  list-style: none;
-  display: flex;
-  gap: 1.75rem;
-}
+a:focus-visible,button:focus-visible{outline:2px solid var(--sig);outline-offset:3px}
 
-.nav-links a {
-  font-size: 13px;
-  color: var(--text-2);
-  text-decoration: none;
-  transition: color 0.2s;
+@media (max-width:900px){
+  nav.top ul{display:none}
+  .lede,.two,.cdt{grid-template-columns:1fr}
+  .cdt .b{border-left:0;border-top:2px solid var(--w)}
+  .grid{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr;gap:8px}
+  .contact a{grid-template-columns:1fr auto}
+  .contact a span{grid-column:1/-1;grid-row:2}
+  .bar .wrap span:nth-child(2){display:none}
 }
-.nav-links a:hover { color: var(--accent); }
-
-.lang-btn {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--text-2);
-  background: none;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 4px 10px;
-  cursor: pointer;
-  transition: all 0.2s;
-  letter-spacing: 0.05em;
-}
-.lang-btn:hover { border-color: var(--accent); color: var(--accent); }
-
-.theme-btn {
-  font-size: 15px;
-  background: none;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 4px 8px;
-  cursor: pointer;
-  line-height: 1;
-  transition: border-color 0.2s;
-  color: var(--text-2);
-}
-.theme-btn:hover { border-color: var(--accent); }
-
-/* ─── LAYOUT ─── */
-main { max-width: 860px; margin: 0 auto; padding: 0 2rem; }
-
-section { padding: 5rem 0; border-bottom: 1px solid var(--border); }
-section:last-child { border-bottom: none; }
-
-/* ─── INTRO ─── */
-#intro { padding-top: 5.5rem; }
-
-.intro-label {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--accent);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  margin-bottom: 1.5rem;
-}
-
-.intro-heading {
-  font-family: var(--font-serif);
-  font-size: clamp(28px, 4vw, 44px);
-  font-weight: 600;
-  line-height: 1.2;
-  color: var(--text);
-  margin-bottom: 1.5rem;
-  max-width: 680px;
-}
-
-.intro-heading em {
-  font-style: italic;
-  color: var(--accent);
-}
-
-.intro-body {
-  font-size: 16px;
-  color: var(--text-2);
-  max-width: 580px;
-  line-height: 1.8;
-  margin-bottom: 2rem;
-}
-
-.intro-ctas {
-  display: flex;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-}
-
-.btn-main {
-  font-size: 14px;
-  font-weight: 500;
-  color: white;
-  background: var(--accent);
-  border: none;
-  border-radius: 6px;
-  padding: 10px 20px;
-  text-decoration: none;
-  transition: opacity 0.2s;
-  cursor: pointer;
-}
-.btn-main:hover { opacity: 0.85; }
-
-.btn-ghost {
-  font-size: 14px;
-  font-weight: 400;
-  color: var(--text-2);
-  background: none;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 10px 20px;
-  text-decoration: none;
-  transition: border-color 0.2s, color 0.2s;
-  cursor: pointer;
-}
-.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
-
-/* ─── EXPERIENCIA ─── */
-.section-title {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--text-3);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  margin-bottom: 2.5rem;
-}
-
-.exp-item {
-  display: grid;
-  grid-template-columns: 200px 1fr;
-  gap: 2rem;
-  padding: 2rem 0;
-  border-top: 1px solid var(--border);
-}
-.exp-item:last-child { padding-bottom: 0; }
-
-.exp-meta {
-  padding-top: 2px;
-}
-
-.exp-club {
-  font-weight: 600;
-  font-size: 14px;
-  color: var(--text);
-  margin-bottom: 4px;
-}
-
-.exp-period {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--text-3);
-  letter-spacing: 0.03em;
-}
-
-.exp-badge-current {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: var(--accent);
-  background: var(--accent-light);
-  border: 1px solid rgba(26,92,56,0.15);
-  border-radius: 3px;
-  padding: 2px 7px;
-  letter-spacing: 0.05em;
-  margin-top: 6px;
-}
-
-.exp-content {}
-
-.exp-role {
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--text);
-  margin-bottom: 0.75rem;
-}
-
-.exp-desc {
-  font-size: 14px;
-  color: var(--text-2);
-  line-height: 1.75;
-}
-
-.exp-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 1rem;
-}
-
-.tag {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--text-3);
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  border-radius: 3px;
-  padding: 2px 8px;
-}
-
-/* ─── PROYECTOS ─── */
-.project-item {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: start;
-  gap: 1.5rem;
-  padding: 1.75rem 0;
-  border-top: 1px solid var(--border);
-  text-decoration: none;
-  color: inherit;
-  transition: background 0.2s;
-}
-.project-item:last-child { padding-bottom: 0; }
-
-.project-item:hover .project-title { color: var(--accent); }
-
-.project-source {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--text-3);
-  letter-spacing: 0.05em;
-  margin-bottom: 0.4rem;
-}
-
-.project-title {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--text);
-  margin-bottom: 0.4rem;
-  transition: color 0.2s;
-  line-height: 1.4;
-}
-
-.project-desc {
-  font-size: 13.5px;
-  color: var(--text-2);
-  line-height: 1.7;
-  max-width: 580px;
-}
-
-.project-arrow {
-  font-size: 18px;
-  color: var(--text-3);
-  padding-top: 2px;
-  transition: transform 0.2s, color 0.2s;
-  flex-shrink: 0;
-}
-.project-item:hover .project-arrow {
-  transform: translate(2px, -2px);
-  color: var(--accent);
-}
-
-/* ─── STACK ─── */
-.stack-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-.stack-table tr {
-  border-top: 1px solid var(--border);
-}
-.stack-table td {
-  padding: 1rem 0;
-  font-size: 14px;
-  vertical-align: top;
-}
-.stack-table td:first-child {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--text-3);
-  width: 140px;
-  padding-right: 1.5rem;
-  letter-spacing: 0.04em;
-  padding-top: 1.1rem;
-}
-.stack-table td:last-child {
-  color: var(--text-2);
-}
-
-/* ─── CONTACTO ─── */
-.contact-links {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-.contact-link {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1.25rem 0;
-  border-top: 1px solid var(--border);
-  text-decoration: none;
-  color: var(--text);
-  transition: color 0.2s;
-}
-.contact-link:last-child { border-bottom: 1px solid var(--border); }
-.contact-link:hover { color: var(--accent); }
-.contact-link-label { font-size: 15px; font-weight: 500; }
-.contact-link-url {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--text-3);
-}
-
-/* ─── FOOTER ─── */
-footer {
-  max-width: 860px;
-  margin: 0 auto;
-  padding: 2rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.footer-text {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--text-3);
-  letter-spacing: 0.04em;
-}
-
-/* ─── LANGUAGE ─── */
-[data-lang="en"] { display: none; }
-body.en [data-lang="en"] { display: inherit; }
-body.en [data-lang="es"] { display: none; }
-
-/* ─── RESPONSIVE ─── */
-@media (max-width: 640px) {
-  main { padding: 0 1.25rem; }
-  .header-inner { padding: 0 1.25rem; }
-  .nav-links { display: none; }
-  .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
-  .exp-meta { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
-  footer { padding: 2rem 1.25rem; flex-direction: column; gap: 0.5rem; text-align: center; }
-}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<header>
-  <div class="header-inner">
-    <a href="#" class="logo">israel.oyhenart</a>
-    <div class="header-right">
-      <ul class="nav-links">
-        <li><a href="#experiencia" data-lang="es">Experiencia</a><a href="#experiencia" data-lang="en">Experience</a></li>
-        <li><a href="#proyectos" data-lang="es">Proyectos</a><a href="#proyectos" data-lang="en">Projects</a></li>
-        <li><a href="#contacto" data-lang="es">Contacto</a><a href="#contacto" data-lang="en">Contact</a></li>
-      </ul>
-      <button class="theme-btn" id="theme-toggle" title="Cambiar tema">☀︎</button>
-      <button class="lang-btn" id="lang-toggle">EN</button>
+<div class="bar m"><div class="wrap"><span>IAO // Análisis de fútbol</span><span data-es>Disponible para proyectos</span><span data-en>Open to projects</span><span>La Plata · AR</span></div></div>
+
+<nav class="top"><div class="wrap">
+  <a class="sign" href="#">Israel Oyhenart<i></i></a>
+  <div style="display:flex">
+    <ul>
+      <li><a href="#condotta"><b>001</b>Condotta</a></li>
+      <li><a href="#experiencia"><b>002</b><span data-es>Experiencia</span><span data-en>Experience</span></a></li>
+      <li><a href="#proyectos"><b>003</b><span data-es>Proyectos</span><span data-en>Projects</span></a></li>
+      <li><a href="#formacion"><b>004</b><span data-es>Formación</span><span data-en>Training</span></a></li>
+      <li><a href="#contacto"><b>005</b><span data-es>Contacto</span><span data-en>Contact</span></a></li>
+    </ul>
+    <a class="cvbtn" href="Israel_Oyhenart_CV.pdf" download><span data-es>CV ↓</span><span data-en>CV ↓</span></a>
+    <button id="lang" type="button" aria-label="Cambiar idioma"><span class="on" id="l-es">ES</span> <span id="l-en">EN</span></button>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <span class="m st" data-es>Analista de datos de fútbol · Rendimiento y analítica con Python · La Plata</span>
+  <span class="m st" data-en>Football data analyst · Performance and analytics with Python · La Plata</span>
+  <h1>Israel<br>Oyhenart<i></i></h1>
+  <div class="roles"><span>Match analyst</span><span>Performance analyst</span><span>Video analyst</span><span>Data analyst</span></div>
+  <div class="lede">
+    <div><p data-es>Armo pipelines en Python de punta a punta que convierten datos de partido en <b>métricas, modelos e informes para cuerpos técnicos</b>. Fundador de Condotta Analytics, con experiencia en el primer equipo de un club del fútbol argentino.</p>
+    <p data-en>I build end-to-end Python pipelines that turn match event data into <b>metrics, models and reports for coaching staffs</b>. Founder of Condotta Analytics, with first-team experience at an Argentine football club.</p>
+    <a class="dl" href="Israel_Oyhenart_CV.pdf" download><span data-es>Descargar CV</span><span data-en>Download CV</span><span>PDF ↓</span></a></div>
+    <div class="stamp m">
+      <div><span data-es>Años en datos de fútbol</span><span data-en>Years in football data</span><b>3+</b></div>
+      <div><span data-es>Acciones relevadas</span><span data-en>Actions logged</span><b class="l">+6.000</b></div>
+      <div><span data-es>Idiomas</span><span data-en>Languages</span><b>ES · EN · KO</b></div>
+      <div><span data-es>Firma</span><span data-en>Signature</span><b>IAO</b></div>
     </div>
   </div>
-</header>
+</div></header>
 
 <main>
 
-  <!-- INTRO -->
-  <section id="intro">
-    <div class="intro-label" data-lang="es">Buenos Aires, Argentina</div>
-    <div class="intro-label" data-lang="en">Buenos Aires, Argentina</div>
-
-    <h1 class="intro-heading">
-      <span data-lang="es">Analizo partidos de fútbol<br>con <em>datos y código.</em></span>
-      <span data-lang="en">I analyze football matches<br>with <em>data and code.</em></span>
-    </h1>
-
-    <p class="intro-body">
-      <span data-lang="es">Trabajo como video analista y analista de datos en el Club Atlético Estrella de Berisso, donde pasé de las divisiones juveniles al primer equipo para el Torneo Promocional Amateur. Uso Python, mplsoccer y LongoMatch para construir reportes tácticos que el cuerpo técnico pueda usar de verdad.</span>
-      <span data-lang="en">I work as a video and data analyst at Club Atlético Estrella de Berisso, where I moved from the youth divisions to the first team for the Promotional Amateur Tournament. I use Python, mplsoccer and LongoMatch to build tactical reports that coaching staff can actually use.</span>
-    </p>
-
-    <div class="intro-ctas">
-      <a href="#proyectos" class="btn-main">
-        <span data-lang="es">Ver el trabajo</span>
-        <span data-lang="en">See the work</span>
-      </a>
-      <a href="#contacto" class="btn-ghost">
-        <span data-lang="es">Contacto</span>
-        <span data-lang="en">Contact</span>
-      </a>
+<section id="condotta"><div class="wrap">
+  <div class="sh"><span class="n">001</span><h2 data-es>Mi empresa</h2><h2 data-en>My company</h2></div>
+  <div class="cdt">
+    <div class="a">
+      <span class="m st" data-es>Fundador · Oct 2026 — hoy</span><span class="m st" data-en>Founder · Oct 2026 — present</span>
+      <h3>Condotta<i></i></h3>
+      <p data-es>Análisis de datos de fútbol para agentes y clubes. Relevamos cada acción sobre el video, sin datos de otros proveedores, y entregamos informes de rendimiento firmados: qué hace bien cada jugador, qué le falta y dónde rinde.</p>
+      <p data-en>Football data analysis for agents and clubs. We log every action from video, with no third-party data feeds, and deliver signed performance reports: what each player does well, what they lack and where they fit.</p>
+      <div class="tags"><span data-es>Ficha de jugador</span><span data-en>Player card</span><span data-es>Informe de rendimiento</span><span data-en>Performance report</span><span data-es>Informe del rival</span><span data-en>Opponent report</span><span data-es>Plan mensual</span><span data-en>Monthly plan</span></div>
     </div>
-  </section>
+    <div class="b">
+      <div><span class="m st" data-es>Qué hago</span><span class="m st" data-en>My role</span><b data-es>Relevamiento, análisis y firma</b><b data-en>Logging, analysis and sign-off</b></div>
+      <div><span class="m st" data-es>Datos</span><span class="m st" data-en>Data</span><b data-es>Propios, relevados a mano</b><b data-en>Own data, logged by hand</b></div>
+      <div><span class="m st" data-es>Formato</span><span class="m st" data-en>Format</span><b data-es>Informes para tablet y PDF</b><b data-en>Tablet-ready reports and PDF</b></div>
+      <a class="go" href="https://condotta-analytics.pages.dev" target="_blank" rel="noopener"><span data-es>Ver la web</span><span data-en>Visit site</span><span>↗</span></a>
+    </div>
+  </div>
+</div></section>
 
-  <!-- EXPERIENCIA -->
-  <section id="experiencia">
-    <div class="section-title" data-lang="es">Dónde trabajo</div>
-    <div class="section-title" data-lang="en">Where I work</div>
+<section id="experiencia"><div class="wrap">
+  <div class="sh"><span class="n">002</span><h2 data-es>Experiencia</h2><h2 data-en>Experience</h2></div>
+  <div class="exp">
+    <div class="row">
+      <div class="when"><b>Condotta Analytics</b>Oct 2026 — <span data-es>hoy</span><span data-en>present</span><br><span class="now" data-es>Activo</span><span class="now" data-en>Active</span></div>
+      <div><h4 data-es>Fundador y analista principal</h4><h4 data-en>Founder and lead analyst</h4>
+        <p data-es>Empresa de datos de fútbol que entrega informes de rendimiento de jugadores y fichas de una página a clubes y agentes. Diseñé un esquema estándar de datos de eventos con scripts de validación y limpieza en Python, y migré a ese formato los datos históricos de LongoMatch.</p>
+        <p data-en>A football data company delivering player performance reports and one-page player cards to clubs and agents. I designed a standard event-data schema with Python validation and cleaning scripts, and migrated historical LongoMatch data into it.</p>
+        <div class="tags"><span>Python</span><span>Pandas</span><span>Playwright</span><span>HTML/CSS</span><span data-es>Tagger propio</span><span data-en>Custom tagger</span></div></div>
+    </div>
+    <div class="row">
+      <div class="when"><b>Estrella de Berisso</b>Abr 2026 — <span data-es>hoy</span><span data-en>present</span><br><span class="now" data-es>Primer equipo</span><span class="now" data-en>First team</span></div>
+      <div><h4 data-es>Video analista de rendimiento, primer equipo</h4><h4 data-en>Performance video analyst, first team</h4>
+        <p data-es>Primer equipo desde junio de 2026, trabajando directo con el DT; antes, analista de inferiores (7.ª, 8.ª y 9.ª). Armé un dashboard en Streamlit de 8 módulos para el cuerpo técnico y el pipeline en Python que une las exportaciones de LongoMatch en un set limpio de eventos. Informes post partido y de scouting sobre 5 rivales.</p>
+        <p data-en>First team since June 2026, working directly with the head coach; before that, youth analyst (7th, 8th and 9th divisions). I built an 8-module Streamlit dashboard for the coaching staff and the Python pipeline that merges LongoMatch exports into one clean event set. Post-match reports and scouting reports on 5 opponents.</p>
+        <div class="tags"><span>LongoMatch</span><span>Python</span><span>mplsoccer</span><span>Streamlit</span><span>n8n</span></div></div>
+    </div>
+    <div class="row">
+      <div class="when"><b>IAO Football Analytics</b>2023 — 2026 · <span data-es>Remoto</span><span data-en>Remote</span></div>
+      <div><h4 data-es>Proyectos propios con datos abiertos</h4><h4 data-en>Personal projects with open data</h4>
+        <p data-es>Análisis con datos abiertos de StatsBomb y Understat, y un pipeline automatizado de la Serie A 2025/26 con Jupyter, n8n y Papermill.</p>
+        <p data-en>Analysis with StatsBomb and Understat open data, and an automated Serie A 2025/26 pipeline with Jupyter, n8n and Papermill.</p>
+        <div class="tags"><span>StatsBomb</span><span>Understat</span><span>n8n</span><span>Papermill</span></div></div>
+    </div>
+  </div>
+</div></section>
 
-    <div class="exp-item">
-      <div class="exp-meta">
-        <div class="exp-club">Estrella de Berisso</div>
-        <div class="exp-period">2024 — hoy</div>
-        <div class="exp-badge-current" data-lang="es">Activo</div>
-        <div class="exp-badge-current" data-lang="en">Active</div>
-      </div>
-      <div class="exp-content">
-        <div class="exp-role">
-          <span data-lang="es">Video analista & Analista de datos</span>
-          <span data-lang="en">Video analyst & Data analyst</span>
-        </div>
-        <div class="exp-desc">
-          <span data-lang="es">Empecé en las divisiones juveniles haciendo análisis de video con LongoMatch y visualizaciones en Python. El club quedó conforme con el trabajo y me sumaron al primer equipo para el Torneo Promocional Amateur. Ahora armo un pipeline de datos completo para cada partido: desde el video hasta el reporte HTML con clips embebidos que entrego al cuerpo técnico.</span>
-          <span data-lang="en">I started in the youth divisions doing video analysis with LongoMatch and Python visualizations. The club was happy with the work and brought me on to the first team for the Promotional Amateur Tournament. Now I build a full data pipeline for every match: from the video all the way to an HTML report with embedded clips that I hand over to the coaching staff.</span>
-        </div>
-        <div class="exp-tags">
-          <span class="tag">LongoMatch</span>
-          <span class="tag">Python</span>
-          <span class="tag">mplsoccer</span>
-          <span class="tag">FCPython</span>
-          <span class="tag">n8n</span>
-          <span class="tag">HTML reports</span>
-        </div>
+<section id="proyectos"><div class="wrap">
+  <div class="sh"><span class="n">003</span><h2 data-es>Proyectos</h2><h2 data-en>Projects</h2></div>
+  <div class="grid">
+    <a class="card" href="https://condotta-analytics.pages.dev" target="_blank" rel="noopener">
+      <span class="src">Condotta · <span data-es>Datos propios</span><span data-en>Own data</span></span>
+      <h3 data-es>Del video al informe firmado</h3><h3 data-en>From video to signed report</h3>
+      <p data-es>Planilla de acciones propia, tagger, validación y un pipeline que arma informes de jugador, plantel y equipo listos para tablet.</p>
+      <p data-en>Own action schema, tagger, validation and a pipeline that builds tablet-ready player, squad and team reports.</p>
+      <div class="ft"><span class="m st">2026</span><span class="arr">↗</span></div></a>
+    <a class="card" href="https://github.com/oyhenart/Estrella-Berisso-Analytics" target="_blank" rel="noopener">
+      <span class="src">Estrella de Berisso · GitHub</span>
+      <h3 data-es>Una temporada relevada</h3><h3 data-en>A full season logged</h3>
+      <p data-es>Análisis de juveniles y del primer equipo, partido a partido: limpieza de datos de LongoMatch, métricas y un dashboard para el cuerpo técnico.</p>
+      <p data-en>Youth and first-team analysis, match by match: LongoMatch data cleaning, metrics and a dashboard for the coaching staff.</p>
+      <div class="ft"><span class="m st">2026</span><span class="arr">↗</span></div></a>
+    <div class="card soon">
+      <span class="src">StatsBomb Open Data · <span data-es>En curso</span><span data-en>In progress</span></span>
+      <h3 data-es>Atalanta contra la Serie A</h3><h3 data-en>Atalanta vs Serie A</h3>
+      <p data-es>Perfil táctico de Atalanta comparado con el resto de la liga, temporada 2015/16. Notebook en inglés.</p>
+      <p data-en>Tactical profile of Atalanta compared with the rest of the league, 2015/16 season. Notebook in English.</p>
+      <div class="ft"><span class="m st" data-es>Próximamente</span><span class="m st" data-en>Coming soon</span><span class="arr">···</span></div></div>
+    <div class="card soon">
+      <span class="src">Machine Learning · StatsBomb Open Data</span>
+      <h3 data-es>Goles esperados en fútbol femenino</h3><h3 data-en>Expected goals in women's football</h3>
+      <p data-es>Modelo predictivo de remates con modelado estadístico y machine learning sobre StatsBomb Open Data, en Python (scikit-learn).</p>
+      <p data-en>A predictive shot model built with statistical modelling and machine learning on StatsBomb Open Data, in Python (scikit-learn).</p>
+      <div class="ft"><span class="m st">2026</span><span class="arr">···</span></div></div>
+    <div class="card soon">
+      <span class="src">Computer vision · Google Colab</span>
+      <h3 data-es>Tracking de jugadores desde video</h3><h3 data-en>Player tracking from video</h3>
+      <p data-es>Prototipo con YOLOv8 y ByteTrack para detectar y seguir jugadores y generar datos de tracking desde el video. Próxima etapa: la homografía de cancha.</p>
+      <p data-en>A YOLOv8 and ByteTrack prototype that detects and follows players to generate tracking data from video. Next stage: pitch homography.</p>
+      <div class="ft"><span class="m st">2026</span><span class="arr">···</span></div></div>
+    <a class="card" href="https://github.com/oyhenart/IAO-Football-Analytics/blob/main/notebooks/plantilla_understat_pro.ipynb" target="_blank" rel="noopener">
+      <span class="src">Understat · Como 1907</span>
+      <h3 data-es>xG y eficiencia de definición</h3><h3 data-en>xG and finishing efficiency</h3>
+      <p data-es>Goles esperados con scraping de Understat y la varianza en la definición del Como 1907.</p>
+      <p data-en>Expected goals with Understat scraping and Como 1907's finishing variance.</p>
+      <div class="ft"><span class="m st">IAO</span><span class="arr">↗</span></div></a>
+    <a class="card" href="https://github.com/oyhenart/IAO-Football-Analytics/blob/main/notebooks/mundial_2022_statsbomb.ipynb" target="_blank" rel="noopener">
+      <span class="src">StatsBomb · Mundial 2022</span>
+      <h3 data-es>El Mundial 2022 en datos</h3><h3 data-en>The 2022 World Cup in data</h3>
+      <p data-es>Métricas de rendimiento del torneo, comparación entre selecciones y la final de Argentina: mapas y red de pases.</p>
+      <p data-en>Tournament performance metrics, team comparisons and Argentina's final: maps and pass network.</p>
+      <div class="ft"><span class="m st">IAO</span><span class="arr">↗</span></div></a>
+  </div>
+</div></section>
+
+<section id="formacion"><div class="wrap">
+  <div class="sh"><span class="n">004</span><h2 data-es>Formación</h2><h2 data-en>Training</h2></div>
+  <div class="two">
+    <div class="list">
+      <div class="hl"><span><b data-es>Análisis de rendimiento y datos en el fútbol</b><b data-en>Performance and data analysis in football</b><small>Universidad de Palermo · <span data-es>Programa ejecutivo</span><span data-en>Executive program</span></small></span><span>2026</span></div>
+      <div><span><b data-es>Curso propedéutico</b><b data-en>Preparatory course</b><small>Settore Tecnico FIGC</small></span><span>2026</span></div>
+      <div><span><b data-es>Análisis táctico con video en el fútbol</b><b data-en>Tactical video analysis in football</b><small>Fundación Pro Universidad del Deporte · <span data-es>dictado por Christian Serrano</span><span data-en>taught by Christian Serrano</span></small></span><span>2026</span></div>
+      <div><span><b data-es>Análisis de datos aplicados al fútbol (ADAF)</b><b data-en>Data analysis applied to football (ADAF)</b><small>Universidad Austral</small></span><span>2026</span></div>
+      <div><span><b data-es>Análisis de datos en el fútbol con Python</b><b data-en>Football data analysis with Python</b><small>LanusStats</small></span><span>2026</span></div>
+      <div><span><b>Machine Learning</b><small>Talento Tech</small></span><span>2026</span></div>
+      <div><span><b>Data Analytics · SQL</b><small>Accenture</small></span><span>2026</span></div>
+      <div><span><b data-es>Videoanálisis I y II</b><b data-en>Video analysis I and II</b><small>Escuela Virtual de Videoanálisis</small></span><span>2025</span></div>
+      <div><span><b>Data Analytics con Python · Business Intelligence</b><small data-es>Ministerio de Educación GCBA</small><small data-en>Buenos Aires City Ministry of Education</small></span><span>2025</span></div>
+      <div><span><b data-es>Agentes de IA · Claude Code in Action</b><b data-en>AI agents · Claude Code in Action</b><small>UBA · Anthropic</small></span><span>2026</span></div>
+      <div><span><b>Introducción a Power BI</b><small>Fundación YPF</small></span><span>2025</span></div>
+      <div><span><b data-es>Martillero, Corredor Público e Inmobiliario (pregrado)</b><b data-en>Auctioneer and Real Estate Broker (associate degree)</b><small>Universidad Siglo 21</small></span><span>2021 — 2023</span></div>
+    </div>
+    <div>
+      <div class="tools">
+        <div><span data-es>Relevamiento</span><span data-en>Logging</span><span data-es>Tagger propio · LongoMatch</span><span data-en>Custom tagger · LongoMatch</span></div>
+        <div><span>Python</span><span>pandas · NumPy · scikit-learn · matplotlib · mplsoccer · Jupyter</span></div>
+        <div><span data-es>Modelado</span><span data-en>Modelling</span><span data-es>Modelos estadísticos y predictivos · machine learning · xG · visión por computadora (YOLOv8, ByteTrack)</span><span data-en>Statistical and predictive models · machine learning · xG · computer vision (YOLOv8, ByteTrack)</span></div>
+        <div><span data-es>Herramientas</span><span data-en>Tools</span><span>SQL · Power BI · Git y GitHub · Streamlit Cloud · Google Colab</span></div>
+        <div><span>IA</span><span data-es>LLMs e IA generativa · Claude Code · agentes de IA low-code</span><span data-en>LLMs and generative AI · Claude Code · low-code AI agents</span></div>
+        <div><span data-es>Informes</span><span data-en>Reports</span><span data-es>PDF para tablet · HTML · Playwright</span><span data-en>Tablet PDF · HTML · Playwright</span></div>
+        <div><span data-es>Automatización</span><span data-en>Automation</span><span>n8n · Selenium · Papermill</span></div>
+        <div><span data-es>Datos de fútbol</span><span data-en>Football data</span><span data-es>Eventos y tracking · StatsBomb · Understat · SofaScore · LongoMatch</span><span data-en>Event and tracking data · StatsBomb · Understat · SofaScore · LongoMatch</span></div>
+        <div><span data-es>Idiomas</span><span data-en>Languages</span><span data-es>Español nativo · Inglés casi nativo · Coreano intermedio</span><span data-en>Spanish native · English near-native · Korean intermediate</span></div>
       </div>
     </div>
+  </div>
+</div></section>
 
-    <div class="exp-item">
-      <div class="exp-meta">
-        <div class="exp-club">IAO Football Analytics</div>
-        <div class="exp-period">2023 — 2024</div>
-      </div>
-      <div class="exp-content">
-        <div class="exp-role">
-          <span data-lang="es">Proyectos propios con datos abiertos</span>
-          <span data-lang="en">Personal projects with open data</span>
-        </div>
-        <div class="exp-desc">
-          <span data-lang="es">Antes de trabajar en un club usé datos abiertos de StatsBomb y Understat para practicar y construir un portfolio. Analicé el Mundial 2022, modelé xG con datos de Understat y armé un pipeline ETL para el Como 1907 en la Serie A.</span>
-          <span data-lang="en">Before working at a club, I used StatsBomb and Understat open data to practice and build a portfolio. I analyzed the 2022 World Cup, modeled xG with Understat data, and built an ETL pipeline for Como 1907 in Serie A.</span>
-        </div>
-        <div class="exp-tags">
-          <span class="tag">StatsBomb</span>
-          <span class="tag">Understat</span>
-          <span class="tag">Selenium</span>
-          <span class="tag">Plotly</span>
-          <span class="tag">Pandas</span>
-        </div>
-      </div>
-    </div>
-
-  </section>
-
-  <!-- PROYECTOS -->
-  <section id="proyectos">
-    <div class="section-title" data-lang="es">Repositorios</div>
-    <div class="section-title" data-lang="en">Repositories</div>
-
-    <a class="project-item" href="https://github.com/oyhenart/Estrella-Berisso-Analytics" target="_blank">
-      <div>
-        <div class="project-source" data-lang="es">Trabajo actual · En progreso</div>
-        <div class="project-source" data-lang="en">Current work · In progress</div>
-        <div class="project-title">Estrella-Berisso-Analytics</div>
-        <div class="project-desc">
-          <span data-lang="es">Todo lo que hice y estoy haciendo en el club. Análisis de juveniles (7ma, 8va, 9na) y el pipeline del Torneo Promocional Amateur, partido a partido.</span>
-          <span data-lang="en">Everything I've done and am currently doing at the club. Youth division analysis (7th, 8th, 9th) and the Promotional Amateur Tournament pipeline, match by match.</span>
-        </div>
-      </div>
-      <div class="project-arrow">↗</div>
-    </a>
-
-    <a class="project-item" href="https://github.com/oyhenart/IAO-Football-Analytics/blob/main/notebooks/Mapa_de_calor.ipynb" target="_blank">
-      <div>
-        <div class="project-source">StatsBomb · Mundial 2022</div>
-        <div class="project-title">
-          <span data-lang="es">Mapa de calor — Final Argentina</span>
-          <span data-lang="en">Heatmap — Argentina Final</span>
-        </div>
-        <div class="project-desc">
-          <span data-lang="es">Análisis espacial y red de pases de la final del Mundial 2022 con datos de StatsBomb.</span>
-          <span data-lang="en">Spatial analysis and pass network of the 2022 World Cup Final using StatsBomb data.</span>
-        </div>
-      </div>
-      <div class="project-arrow">↗</div>
-    </a>
-
-    <a class="project-item" href="https://github.com/oyhenart/IAO-Football-Analytics/blob/main/notebooks/plantilla_understat_pro.ipynb" target="_blank">
-      <div>
-        <div class="project-source">Understat · Como 1907</div>
-        <div class="project-title">
-          <span data-lang="es">xG y eficiencia goleadora</span>
-          <span data-lang="en">xG and finishing efficiency</span>
-        </div>
-        <div class="project-desc">
-          <span data-lang="es">Modelo de goles esperados con scraping de Understat y análisis de varianza en la definición para el Como 1907.</span>
-          <span data-lang="en">Expected goals model with Understat scraping and finishing variance analysis for Como 1907.</span>
-        </div>
-      </div>
-      <div class="project-arrow">↗</div>
-    </a>
-
-    <a class="project-item" href="https://github.com/oyhenart/IAO-Football-Analytics/blob/main/notebooks/mundial_2022_statsbomb.ipynb" target="_blank">
-      <div>
-        <div class="project-source">StatsBomb · Open Data</div>
-        <div class="project-title">
-          <span data-lang="es">Analítica del torneo — Mundial 2022</span>
-          <span data-lang="en">Tournament analytics — 2022 World Cup</span>
-        </div>
-        <div class="project-desc">
-          <span data-lang="es">Métricas generales de rendimiento a nivel de torneo. Comparativas entre selecciones.</span>
-          <span data-lang="en">Tournament-wide performance metrics and comparative analysis between national teams.</span>
-        </div>
-      </div>
-      <div class="project-arrow">↗</div>
-    </a>
-
-  </section>
-
-  <!-- STACK -->
-  <section id="stack">
-    <div class="section-title" data-lang="es">Herramientas que uso</div>
-    <div class="section-title" data-lang="en">Tools I use</div>
-
-    <table class="stack-table">
-      <tr>
-        <td data-lang="es">Video</td>
-        <td data-lang="en">Video</td>
-        <td>LongoMatch</td>
-      </tr>
-      <tr>
-        <td data-lang="es">Datos</td>
-        <td data-lang="en">Data</td>
-        <td>FCPython · StatsBomb · Understat</td>
-      </tr>
-      <tr>
-        <td data-lang="es">Análisis</td>
-        <td data-lang="en">Analysis</td>
-        <td>Python · Pandas · NumPy · Jupyter</td>
-      </tr>
-      <tr>
-        <td data-lang="es">Visualización</td>
-        <td data-lang="en">Visualization</td>
-        <td>mplsoccer · Matplotlib · Plotly</td>
-      </tr>
-      <tr>
-        <td data-lang="es">Reportes</td>
-        <td data-lang="en">Reports</td>
-        <td>
-          <span data-lang="es">HTML con clips de video · PDF</span>
-          <span data-lang="en">HTML with video clips · PDF</span>
-        </td>
-      </tr>
-      <tr>
-        <td data-lang="es">Automatización</td>
-        <td data-lang="en">Automation</td>
-        <td>n8n · Selenium</td>
-      </tr>
-    </table>
-  </section>
-
-  <!-- CONTACTO -->
-  <section id="contacto">
-    <div class="section-title" data-lang="es">Contacto</div>
-    <div class="section-title" data-lang="en">Contact</div>
-
-    <div class="contact-links">
-      <a class="contact-link" href="https://www.linkedin.com/in/israel-oyhenart" target="_blank">
-        <span class="contact-link-label">LinkedIn</span>
-        <span class="contact-link-url">linkedin.com/in/israel-oyhenart</span>
-      </a>
-      <a class="contact-link" href="https://github.com/oyhenart" target="_blank">
-        <span class="contact-link-label">GitHub</span>
-        <span class="contact-link-url">github.com/oyhenart</span>
-      </a>
-      <a class="contact-link" href="https://github.com/oyhenart/Estrella-Berisso-Analytics" target="_blank">
-        <span class="contact-link-label">
-          <span data-lang="es">Repo Estrella de Berisso</span>
-          <span data-lang="en">Estrella de Berisso repo</span>
-        </span>
-        <span class="contact-link-url">github.com/oyhenart/Estrella-Berisso-Analytics</span>
-      </a>
-    </div>
-  </section>
+<section id="contacto"><div class="wrap">
+  <div class="sh"><span class="n">005</span><h2 data-es>Contacto</h2><h2 data-en>Contact</h2></div>
+  <div class="contact">
+    <a href="https://www.linkedin.com/in/israel-oyhenart" target="_blank" rel="noopener"><b>LinkedIn</b><span>linkedin.com/in/israel-oyhenart</span><span class="arr">↗</span></a>
+    <a href="https://github.com/oyhenart" target="_blank" rel="noopener"><b>GitHub</b><span>github.com/oyhenart</span><span class="arr">↗</span></a>
+    <a href="mailto:israeloyhenart@protonmail.com"><b>Mail</b><span>israeloyhenart@protonmail.com</span><span class="arr">↗</span></a>
+    <a href="Israel_Oyhenart_CV.pdf" download><b>CV</b><span data-es>Descargar en PDF</span><span data-en>Download as PDF</span><span class="arr">↓</span></a>
+    <a href="https://condotta-analytics.pages.dev" target="_blank" rel="noopener"><b>Condotta</b><span>condotta-analytics.pages.dev</span><span class="arr">↗</span></a>
+  </div>
+</div></section>
 
 </main>
 
-<footer>
-  <span class="footer-text">Israel Oyhenart · Buenos Aires, 2025</span>
-  <span class="footer-text">Football Analytics</span>
-</footer>
+<footer><div class="wrap">
+  <div><span class="m st">Israel Oyhenart · La Plata, AR · 2026</span><div class="sigil">IAO<span style="color:var(--sig)">.</span></div></div>
+  <div class="bc" data-bc="IAO-001" aria-hidden="true"></div>
+</div></footer>
 
 <script>
-  // ─── LANG ───
-  const langBtn = document.getElementById('lang-toggle');
-  let lang = 'es';
-  langBtn.addEventListener('click', () => {
-    lang = lang === 'es' ? 'en' : 'es';
-    if (lang === 'en') {
-      document.body.classList.add('en');
-    } else {
-      document.body.classList.remove('en');
-    }
-    document.documentElement.lang = lang;
-    langBtn.textContent = lang === 'es' ? 'EN' : 'ES';
-  });
-
-  // ─── THEME ───
-  const themeBtn = document.getElementById('theme-toggle');
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
-
-  let userTheme = localStorage.getItem('theme') || 'system';
-
-  function getEffectiveTheme() {
-    if (userTheme === 'system') return prefersDark.matches ? 'dark' : 'light';
-    return userTheme;
+// idioma
+(function(){
+  var btn=document.getElementById('lang'), es=document.getElementById('l-es'), en=document.getElementById('l-en');
+  function set(l){
+    document.body.classList.toggle('en', l==='en');
+    document.documentElement.lang=l;
+    es.classList.toggle('on', l==='es'); en.classList.toggle('on', l==='en');
+    try{localStorage.setItem('lang', l)}catch(e){}
   }
-
-  function updateThemeClass() {
-    const t = getEffectiveTheme();
-    document.body.classList.remove('dark', 'light');
-    document.body.classList.add(t);
-    themeBtn.textContent = t === 'dark' ? '☀︎' : '☾';
-    themeBtn.title = t === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro';
-  }
-
-  themeBtn.addEventListener('click', () => {
-    const current = getEffectiveTheme();
-    userTheme = current === 'dark' ? 'light' : 'dark';
-    localStorage.setItem('theme', userTheme);
-    updateThemeClass();
+  var saved='es'; try{saved=localStorage.getItem('lang')||'es'}catch(e){}
+  set(saved);
+  btn.addEventListener('click', function(){ set(document.body.classList.contains('en')?'es':'en') });
+})();
+// código de barras Code39 real (codifica lo que dice data-bc)
+(function(){
+  var C={'0':'nnnwwnwnn','1':'wnnwnnnnw','2':'nnwwnnnnw','3':'wnwwnnnnn','4':'nnnwwnnnw','5':'wnnwwnnnn','6':'nnwwwnnnn','7':'nnnwnnwnw','8':'wnnwnnwnn','9':'nnwwnnwnn',
+  'A':'wnnnnwnnw','I':'nnwnnwwnn','O':'wnnnwnwnn','-':'nwnnnnwnw','*':'nwnnwnwnn'};
+  document.querySelectorAll('[data-bc]').forEach(function(el){
+    var s='*'+el.dataset.bc+'*', u=[];
+    s.split('').forEach(function(ch,i){ C[ch].split('').forEach(function(p,j){u.push([j%2===0,p==='w'?3:1])}); if(i<s.length-1)u.push([false,1]); });
+    var t=u.reduce(function(a,b){return a+b[1]},0);
+    u.forEach(function(x){var i=document.createElement('i'); i.style.width=(x[1]/t*100)+'%'; if(x[0])i.style.background='#ebebeb'; el.appendChild(i)});
   });
-
-  prefersDark.addEventListener('change', () => {
-    if (userTheme === 'system') updateThemeClass();
-  });
-
-  updateThemeClass();
+})();
 </script>
-
 </body>
 </html>
